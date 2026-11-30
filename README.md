@@ -83,6 +83,7 @@ fn main() {
 ## Release History
 | Version | Highlights |
 |---|---|
+| **v1.0.0** | A Official Stable Release Of osracg |
 | **v0.4.1** | Patched a bug causing --update / --upgrade to fail. |
 | **v0.4.0** | Added Rust (enigo) code generation and --path output directory support. |
 | **v0.3.1** | Added --update alias matching --upgrade. |
