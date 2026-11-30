@@ -21,7 +21,7 @@ Run the generated file directly or import/include it as a module in your own pro
 
 **Linux Installer**
 ```bash
-curl -O https://github.com/cocohungandyaya/osracg/raw/refs/heads/main/osracg_installer/--release/osracg_installer && chmod +x osracg_installer && ./osracg_installer && rm osracg_installer
+curl -L -O https://github.com/cocohungandyaya/osracg/raw/refs/heads/main/osracg_installer/--release/osracg_installer && chmod +x osracg_installer && ./osracg_installer && rm osracg_installer
 ```
 then open the terminal on the target location(you also can choose to use --path command to achieve)
 ### 2. Start Recording
