@@ -31,10 +31,9 @@ async fn main(){
 	print!("Now moving osracg to path...\n");
 	let home=dirs::home_dir().expect("Cant Get Home Directory");
 	let result=Command::new("mkdir").args(["-p",".local/bin"]).current_dir(&home).status().unwrap();
-	print!("Success:{}\n",result.success());
+	env_perm::check_or_set("PATH",format!("{}/.local/bin",&home.display())).expect("FAIL TO FIND PATH");
 	let current_directory:String=std::env::current_dir().expect("Can't get current directory path!").display().to_string();
 	let result=Command::new("mv").args([&format!("{}/osracg",&current_directory),".local/bin"]).current_dir(&home).status().unwrap();
-	print!("Success:{}\n",result.success());
 	print!("Done!\n");
 	print!("Press Enter To Exit...");
 	io::stdout().flush().unwrap();
