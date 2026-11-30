@@ -17,19 +17,21 @@ Run the generated file directly or import/include it as a module in your own pro
 * **Rust output:** Add `enigo` to your project dependencies
 
 ### 1. Download & Open Terminal
-Download the release binary for your OS and open your terminal or Command Prompt in that same directory.
+> **Linux Installer:** [Linux version](https://github.com/cocohungandyaya/osracg/raw/refs/heads/main/osracg_installer/--release/osracg_installer)
+
+> **Windows Installer:** [Windows version](https://github.com/cocohungandyaya/osracg/raw/refs/heads/main/osracg_installer/--release/osracg_installer.exe)
 
 ### 2. Start Recording
 Flags after `<your_file_name>` are optional.
 
 **Linux**
 ```bash
-./osracg <your_file_name> [-py | -rs | --path <target_dir>]
+osracg <your_file_name> [-py | -rs | --path <target_dir>]
 
 ```
 **Windows**
 ```powershell
-.\osracg <your_file_name> [-py | -rs | --path <target_dir>]
+osracg <your_file_name> [-py | -rs | --path <target_dir>]
 
 ```
  * Default output format is -py (Python).
@@ -60,18 +62,18 @@ fn main() {
 ## Other Commands
 **Linux**
 ```bash
-./osracg -v          # Show version
-./osracg -h          # Show help
-./osracg --upgrade   # Self-update binary
-./osracg --update    # Same as --upgrade
+osracg -v          # Show version
+osracg -h          # Show help
+osracg --upgrade   # Self-update binary
+osracg --update    # Same as --upgrade
 
 ```
 **Windows**
 ```powershell
-.\osracg -v          # Show version
-.\osracg -h          # Show help
-.\osracg --upgrade   # Self-update binary
-.\osracg --update    # Same as --upgrade
+osracg -v          # Show version
+osracg -h          # Show help
+osracg --upgrade   # Self-update binary
+osracg --update    # Same as --upgrade
 
 ```
 ## Notes & Limitations
