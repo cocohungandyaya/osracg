@@ -75,11 +75,11 @@ fn main() {
 
 ```
 ## Notes & Limitations
- * **Supported keys:** See Support_Keys.txt.
+ * **Supported keys:** See [Support_Keys.txt](https://github.com/cocohungandyaya/osracg/blob/main/Support_Keys.txt).
  * **Mouse wheel:** Not supported.
  * **Key holds:** Avoid holding keys down (such as Delete) for long periods, as replay timing can have minor inaccuracies.
  * **Intentional pauses:** Pause for **at least 2 seconds** during recording if you want a delay written into the generated script.
- * **Changelog details:** See Version Note.txt.
+ * **Changelog details:** See [Version Note.txt](https://github.com/cocohungandyaya/osracg/blob/main/Version%20Note.txt).
 ## Release History
 | Version | Highlights |
 |---|---|
