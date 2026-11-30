@@ -236,9 +236,9 @@ async fn main(){
 		Ok(i)=>{if i{fs::remove_file(format!("{}/osracg_deprecated.exe",current_executable.clone())).unwrap();}},
 		Err(e)=>{eprint!("Error! Invalid path...");exit(1);},
 	}
-	let cmajor:i32=0;
-	let cminor:i32=4;
-	let cpatch:i32=1;
+	let cmajor:i32=1;
+	let cminor:i32=0;
+	let cpatch:i32=0;
 	let current_version:String=format!("v{}.{}.{}",cmajor,cminor,cpatch);
 	let mut enigo = Enigo::new(&Settings::default()).unwrap();
 	let args=env::args().collect::<Vec<_>>();
@@ -248,7 +248,7 @@ async fn main(){
 				print!("Current osracg version:{}",current_version.clone());
 			}else if "-h"==args[1]{
 				//change it if windows
-				print!("To use osracg:\n\t.\\osracg [-v(get version) || -h(get help) || --upgrade || --update || \n\t\t  your_file_name [-py(default) || -rs || --path [path_to_target_location]]");
+				print!("To use osracg:\n\tosracg [-v(get version) || -h(get help) || --upgrade || --update || \n\t\t  your_file_name [-py(default) || -rs || --path [path_to_target_location]]");
 			}else if "--upgrade"==args[1] || "--update"==args[1]{
 				print!("Checking the latest version of osracg...\n");
 				let latest_version=reqwest::get("https://raw.githubusercontent.com/cocohungandyaya/osracg/refs/heads/main/version_pull.txt").await.unwrap_or_else(|err|{eprint!("Error!\n{}",err);exit(1);}).text().await.unwrap_or_else(|err|{eprint!("Error!\n{}",err);exit(1);});
@@ -256,7 +256,7 @@ async fn main(){
 				let minor:i32=latest_version.split(".").collect::<Vec<_>>()[1].parse::<i32>().unwrap();
 				let patch:i32=latest_version.split(".").collect::<Vec<_>>()[2].to_string().trim().parse::<i32>().unwrap();
 				let latest_version:String=format!("v{}.{}.{}",major,minor,patch);
-				if !(major<=cmajor&&minor<=cminor&&patch<=cpatch)&&((major>cmajor)||(major<=cmajor && minor>cminor)||(major <=cmajor && minor<=cminor && patch>cpatch)){
+				if major>cmajor||(cmajor<=major&&minor>cminor || (cmajor<=major&&cminor<=minor&&patch>cpatch)){
 					print!("A newer version is available:{} (current_version:{})\n",latest_version.clone(),current_version.clone());
 					print!("Pulling the latest release...\n");
 					let latest_link:String=format!("https://github.com/cocohungandyaya/osracg/releases/download/{}/osracg.exe",latest_version.clone());
@@ -338,5 +338,5 @@ async fn main(){
 			}
 		}
 	//if windows change this
-	}else{eprint!("Error,osracg use the following param:\n\t.\\osracg [-v(get version) || -h(get help) || --upgrade || --update || \n\t\t  your_file_name [-py(default) || -rs || --path [path_to_target_location]]");exit(1);}
+	}else{eprint!("Error,osracg use the following param:\n\tosracg [-v(get version) || -h(get help) || --upgrade || --update || \n\t\t  your_file_name [-py(default) || -rs || --path [path_to_target_location]]");exit(1);}
 }
