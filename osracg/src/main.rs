@@ -241,9 +241,9 @@ async fn main(){
 		Ok(i)=>{if i{fs::remove_file(format!("{}/osracg_deprecated",current_executable.clone())).unwrap();}},
 		Err(e)=>{eprint!("Error! Invalid path...");exit(1);},
 	}
-	let cmajor:i32=0;
-	let cminor:i32=4;
-	let cpatch:i32=1;
+	let cmajor:i32=1;
+	let cminor:i32=0;
+	let cpatch:i32=0;
 	let current_version:String=format!("v{}.{}.{}",cmajor,cminor,cpatch);
 	let mut enigo = Enigo::new(&Settings::default()).unwrap();
 	let args=env::args().collect::<Vec<_>>();
@@ -253,7 +253,7 @@ async fn main(){
 				print!("Current osracg version:{}",current_version.clone());
 			}else if "-h"==args[1]{
 				//change it if windows
-				print!("To use osracg:\n\t./osracg [-v(get version) || -h(get help) || --upgrade || --update || \n\t\t  your_file_name [-py(default) || -rs || --path [path_to_target_location]]");
+				print!("To use osracg:\n\tosracg [-v(get version) || -h(get help) || --upgrade || --update || \n\t\t  your_file_name [-py(default) || -rs || --path <path_to_target_location>]");
 			}else if "--upgrade"==args[1] || "--update"==args[1]{
 				print!("Checking the latest version of osracg...\n");
 				let latest_version=reqwest::get("https://raw.githubusercontent.com/cocohungandyaya/osracg/refs/heads/main/version_pull.txt").await.unwrap_or_else(|err|{eprint!("Error!\n{}",err);exit(1);}).text().await.unwrap_or_else(|err|{eprint!("Error!\n{}",err);exit(1);});
@@ -281,7 +281,7 @@ async fn main(){
 					print!("Done!");
 				}else{print!("Current version({}) is the latest\n",current_version.clone());}
 			}else{
-				print!("Command not found!\nHere is the list of usable commands:\n\t-v(get version)\n\t-h(get help)\n\t--upgrade || --update\n\tyour_file_name [-py(default) || -rs || --path [path_to_target_location]]");
+				print!("Command not found!\nHere is the list of usable commands:\n\t-v(get version)\n\t-h(get help)\n\t--upgrade || --update\n\tyour_file_name [-py(default) || -rs || --path <path_to_target_location>]");
 			}
 		}else{
 			let mut call_core:String=current_executable.clone();
@@ -335,11 +335,11 @@ async fn main(){
 										print!("Path set fail...fall back to default:{}\n",current_directory.clone());},
 									}
 								}else{
-									print!("Missing arguments...correct command: --path [path_to_target_location]\n");
+									print!("Missing arguments...correct command: --path <path_to_target_location>\n");
 									print!("Path set fail...fall back to default:{}\n",current_directory.clone());
 								}
 							}else{
-								print!("Missing arguments...correct command: --path [path_to_target_location]\n");
+								print!("Missing arguments...correct command: --path <path_to_target_location>\n");
 								print!("Path set fail...fall back to default:{}\n",current_directory.clone());
 							}
 						}else{
@@ -361,5 +361,5 @@ async fn main(){
 			}
 		}
 	//if windows change this
-	}else{eprint!("Error,osracg use the following param:\n\t./osracg [-v(get version) || -h(get help) || --upgrade || --update || \n\t\t  your_file_name [-py(default) || -rs || --path [path_to_target_location]]");exit(1);}
+	}else{eprint!("Error,osracg use the following param:\n\tosracg [-v(get version) || -h(get help) || --upgrade || --update || \n\t\t  your_file_name [-py(default) || -rs || --path <path_to_target_location>]");exit(1);}
 }
