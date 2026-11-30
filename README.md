@@ -27,12 +27,6 @@ then open the terminal on the target location(you also can choose to use --path 
 ### 2. Start Recording
 Flags after `<your_file_name>` are optional.
 
-**Linux**
-```bash
-osracg <your_file_name> [-py | -rs | --path <target_dir>]
-
-```
-**Windows**
 ```powershell
 osracg <your_file_name> [-py | -rs | --path <target_dir>]
 
@@ -63,15 +57,6 @@ fn main() {
 
 ```
 ## Other Commands
-**Linux**
-```bash
-osracg -v          # Show version
-osracg -h          # Show help
-osracg --upgrade   # Self-update binary
-osracg --update    # Same as --upgrade
-
-```
-**Windows**
 ```powershell
 osracg -v          # Show version
 osracg -h          # Show help
