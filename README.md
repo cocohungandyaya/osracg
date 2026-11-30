@@ -16,11 +16,12 @@ Run the generated file directly or import/include it as a module in your own pro
 * **Python output:** `pip install pyautogui`
 * **Rust output:** Add `enigo` to your project dependencies
 
-### 1. Download & Open Terminal
+### 1. Download
 > **Linux Installer:** [Linux version](https://github.com/cocohungandyaya/osracg/raw/refs/heads/main/osracg_installer/--release/osracg_installer)
 
 > **Windows Installer:** [Windows version](https://github.com/cocohungandyaya/osracg/raw/refs/heads/main/osracg_installer/--release/osracg_installer.exe)
 
+then open the terminal on the target location(you also can choose to use --path command to achieve)
 ### 2. Start Recording
 Flags after `<your_file_name>` are optional.
 
