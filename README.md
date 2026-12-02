@@ -11,7 +11,8 @@ Run the generated file directly or import/include it as a module in your own pro
 > **Demo (v0.1.9):** [Watch on YouTube](https://youtu.be/BXep_h8a7nY?si=BWVwMDX9v9g2CKTW)
 
 ---
-
+[Link To Official osracg Github Page](https://github.com/cocohungandyaya/osracg)
+---
 ## Quick Start
 
 ### Prerequisites
