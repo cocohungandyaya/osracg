@@ -30,4 +30,4 @@ v0.4.0: Added support for rust code generation and added --path command for drop
 
 v0.4.1: patch a bug that cause the self-update/self-upgrade command to fail
 
-v0.1.0: A Official stable version of osracg 
+v0.1.0: An Official stable version of osracg 
