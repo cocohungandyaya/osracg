@@ -44,14 +44,18 @@ osracg <your_file_name> [-py | -rs | --path <target_dir>]
  3. Press **F12** to stop recording and generate <your_file_name>.py or <your_file_name>.rs.
 ### 4. Use the Generated File
 Run the generated script standalone, or place it alongside your project and call osracg():
+
 **Python**
+
 ```python
 import your_file_name
 
 your_file_name.osracg()
 
 ```
+
 **Rust**
+
 ```rust
 mod your_file_name;
 
@@ -75,6 +79,7 @@ osracg --update    # Same as --upgrade
  * **Intentional pauses:** Pause for **at least 2 seconds** during recording if you want a delay written into the generated script.
  * **Changelog details:** See [Version Note.txt](https://github.com/cocohungandyaya/osracg/blob/main/Version%20Note.txt).
 ## Release History
+
 | Version | Highlights |
 |---|---|
 | **v1.0.0** | A Official Stable Release Of osracg |
